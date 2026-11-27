@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "title": "Build a Mini Flutter: SDK Internals from Zero",
+  "subtitle": "A beginner's course: programming, Dart, mobile apps, then the real Flutter framework pipeline — widget to pixel.",
+  "slug": "flutter-internals",
+  "language": "en",
+  "level": "Absolute beginner: no programming, Dart, Flutter or mobile development experience assumed",
+  "project": {
+    "name": "Flutter SDK (framework core)",
+    "repository": {
+      "url": "https://github.com/flutter/flutter.git",
+      "provider": "github",
+      "revision": "c197ca5199e9ee5661e865596c9c07294dfab51c"
+    }
+  },
+  "stack": [
+    "Dart 3.13.7",
+    "Flutter 3.47.9 (stable)",
+    "package:flutter framework layers",
+    "C++ engine (Skia / Impeller)",
+    "flutter_tools CLI",
+    "flutter_test"
+  ],
+  "home": "content/home.md",
+  "chapters": [
+    {
+      "id": "c01-basics",
+      "title": "Start from zero: tools and your first Dart program",
+      "summary": "What Flutter is, how a screen gets pixels, how to use a terminal, and your first Dart code.",
+      "intro": "content/c01-basics/index.md",
+      "lessons": [
+        {
+          "id": "l01-tour",
+          "title": "Meet Flutter: what we will build",
+          "goal": "Understand the course goal, the app-to-pixel journey and the shape of the Flutter SDK.",
+          "minutes": 20,
+          "status": "written",
+          "file": "content/c01-basics/l01-tour.md",
+          "concepts": ["flutter-sdk", "pixel", "terminal"],
+          "sources": [
+            { "path": "README.md", "line": 19, "end_line": 22, "label": "what Flutter is" },
+            { "path": "README.md", "line": 59, "end_line": 78, "label": "layered architecture and performance" },
+            { "path": "packages/flutter/lib/widgets.dart", "line": 5, "end_line": 36, "label": "framework public libraries" }
+          ]
+        },
+        {
+          "id": "l02-terminal-tools",
+          "title": "Your terminal, the SDK and your first command",
+          "goal": "Install Flutter/Dart, run a command in a terminal and check the exact versions this course uses.",
+          "minutes": 25,
+          "status": "written",
+          "file": "content/c01-basics/l02-terminal-tools.md",
+          "concepts": ["terminal", "flutter-cli", "dart-sdk"],
+          "sources": [
+            { "path": "bin/internal/engine.version", "line": 1, "label": "pinned engine version" },
+            { "path": "packages/flutter/pubspec.yaml", "line": 1, "end_line": 9, "label": "Dart SDK constraint" },
+            { "path": "README.md", "line": 24, "end_line": 29, "label": "install links" }
+          ]
+        },
+        {
+          "id": "l03-dart-first",
+          "title": "Your first Dart program: print, variables and types",
+          "goal": "Write and run a small Dart file that prints text and uses typed variables.",
+          "minutes": 30,
+          "status": "written",
+          "file": "content/c01-basics/l03-dart-first.md",
+          "concepts": ["dart-program", "variable", "data-type", "function", "final-and-const", "string-interpolation"],
+          "sources": [
+            { "path": "examples/hello_world/lib/main.dart", "line": 5, "end_line": 11, "label": "real app entry point" },
+            { "path": "bin/internal/engine.version", "line": 1, "label": "pinned tool artifact" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c02-dart-deep",
+      "title": "Dart building blocks the framework is made of",
+      "summary": "Collections, control flow, classes, inheritance, mixins, generics and async — explained in plain language.",
+      "intro": "content/c02-dart-deep/index.md",
+      "lessons": [
+        {
+          "id": "l04-control-flow",
+          "title": "Decisions, loops, lists and maps",
+          "goal": "Use if/else, for loops, lists and maps to write a tiny program that counts things.",
+          "minutes": 35,
+          "status": "written",
+          "file": "content/c02-dart-deep/l04-control-flow.md",
+          "concepts": ["conditional", "loop", "list", "map", "null-aware-operator"],
+          "sources": [
+            { "path": "examples/hello_world/lib/main.dart", "line": 7, "end_line": 11, "label": "small Dart expression" }
+          ]
+        },
+        {
+          "id": "l05-classes",
+          "title": "Classes and objects: describing things",
+          "goal": "Create Dart classes with fields, constructors and methods, and understand immutable configuration.",
+          "minutes": 40,
+          "status": "written",
+          "file": "content/c02-dart-deep/l05-classes.md",
+          "concepts": ["class", "object", "field", "method", "constructor", "immutability"],
+          "sources": [
+            { "path": "packages/flutter/lib/src/widgets/framework.dart", "line": 312, "end_line": 349, "label": "the Widget class" }
+          ]
+        },
+        {
+          "id": "l06-oop",
+          "title": "Inheritance, abstract classes, mixins and interfaces",
+          "goal": "Read real Flutter class declarations and know what extends, implements, with and abstract mean.",
+          "minutes": 40,
+          "status": "written",
+          "file": "content/c02-dart-deep/l06-oop.md",
+          "concepts": ["inheritance", "abstract-class", "interface", "mixin"],
+          "sources": [
+            { "path": "packages/flutter/lib/src/widgets/framework.dart", "line": 523, "end_line": 531, "label": "abstract StatelessWidget" },
+            { "path": "packages/flutter/lib/src/rendering/object.dart", "line": 2003, "end_line": 2003, "label": "RenderObject with mixins" },
+            { "path": "packages/flutter/lib/src/scheduler/binding.dart", "line": 250, "end_line": 250, "label": "mixin SchedulerBinding" }
+          ]
+        },
+        {
+          "id": "l07-generics-async",
+          "title": "Generics, null safety and async/await",
+          "goal": "Understand generic types, nullable types and Futures well enough to read framework signatures.",
+          "minutes": 40,
+          "status": "written",
+          "file": "content/c02-dart-deep/l07-generics-async.md",
+          "concepts": ["generic", "null-safety", "future", "async-await"],
+          "sources": [
+            { "path": "packages/flutter/lib/src/foundation/change_notifier.dart", "line": 542, "end_line": 542, "label": "generic ValueNotifier" },
+            { "path": "packages/flutter_test/lib/src/widget_tester.dart", "line": 589, "end_line": 589, "label": "async pumpWidget" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03-first-app",
+      "title": "Your first real Flutter app (mobile development)",
+      "summary": "Build, run and change a small app on a device or emulator; learn widgets, state and constraints.",
+      "intro": "content/c03-first-app/index.md",
+      "lessons": [
+        {
+          "id": "l08-first-app",
+          "title": "Widgets, runApp and your first running app",
+          "goal": "Create a Flutter app, understand main()/runApp(), and see it run with hot reload.",
+          "minutes": 45,
+          "status": "written",
+          "file": "content/c03-first-app/l08-first-app.md",
+          "concepts": ["widget", "widget-tree", "runapp", "materialapp", "hot-reload"],
+          "sources": [
+            { "path": "examples/hello_world/lib/main.dart", "line": 5, "end_line": 11, "label": "smallest real app" },
+            { "path": "packages/flutter/lib/src/widgets/binding.dart", "line": 1883, "end_line": 1886, "label": "runApp implementation" },
+            { "path": "examples/hello_world/pubspec.yaml", "line": 1, "end_line": 9, "label": "app pubspec" }
+          ]
+        },
+        {
+          "id": "l09-state",
+          "title": "StatefulWidget, setState and BuildContext",
+          "goal": "Make a counter app and explain why Flutter rebuilds instead of editing the screen directly.",
+          "minutes": 45,
+          "status": "written",
+          "file": "content/c03-first-app/l09-state.md",
+          "concepts": ["statelesswidget", "statefulwidget", "state", "setstate", "buildcontext", "key"],
+          "sources": [
+            { "path": "packages/flutter/lib/src/widgets/framework.dart", "line": 523, "end_line": 531, "label": "StatelessWidget" },
+            { "path": "packages/flutter/lib/src/widgets/framework.dart", "line": 1160, "end_line": 1160, "label": "setState" },
+            { "path": "packages/flutter/lib/src/widgets/framework.dart", "line": 771, "end_line": 771, "label": "StatefulWidget" }
+          ]
+        },
+        {
+          "id": "l10-layout",
+          "title": "Layout: constraints go down, sizes go up",
+          "goal": "Use Row, Column and Container and explain the single most important Flutter layout rule.",
+          "minutes": 45,
+          "status": "written",
+          "file": "content/c03-first-app/l10-layout.md",
+          "concepts": ["constraints", "row-column", "scaffold"],
+          "sources": [
+            { "path": "packages/flutter/lib/src/rendering/box.dart", "line": 100, "end_line": 107, "label": "BoxConstraints fields" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c04-three-trees",
+      "title": "Inside the framework: the three trees",
+      "summary": "Map the framework layers, then build a mini widget/element/render-object system you can run.",
+      "intro": "content/c04-three-trees/index.md",
+      "lessons": [
+        {
+          "id": "l11-layer-map",
+          "title": "Map of the framework layers",
+          "goal": "Navigate packages/flutter/lib/src and know what foundation, painting, rendering, widgets and bindings do.",
+          "minutes": 30,
+          "status": "written",
+          "file": "content/c04-three-trees/l11-layer-map.md",
+          "concepts": ["framework-layers", "foundation", "painting-layer", "rendering-layer", "binding"],
+          "sources": [
+            { "path": "packages/flutter/lib/widgets.dart", "line": 5, "end_line": 36, "label": "public exports" },
+            { "path": "packages/flutter/lib/src/foundation/change_notifier.dart", "line": 272, "end_line": 272, "label": "listeners" },
+            { "path": "packages/flutter/lib/src/rendering/object.dart", "line": 1019, "end_line": 1031, "label": "PipelineOwner" }
+          ]
+        },
+        {
+          "id": "l12-three-trees",
+          "title": "Widget, Element, RenderObject: build a mini version",
+          "goal": "Write a runnable Dart program with three tree nodes and print how a widget becomes pixels.",
+          "minutes": 50,
+          "status": "written",
+          "file": "content/c04-three-trees/l12-three-trees.md",
+          "concepts": ["element", "renderobject", "reconciliation"],
+          "sources": [
+            { "path": "packages/flutter/lib/src/widgets/framework.dart", "line": 312, "end_line": 349, "label": "Widget" },
+            { "path": "packages/flutter/lib/src/widgets/framework.dart", "line": 3570, "end_line": 3570, "label": "Element" },
+            { "path": "packages/flutter/lib/src/rendering/object.dart", "line": 2003, "end_line": 2003, "label": "RenderObject" }
+          ]
+        },
+        {
+          "id": "l13-dirty-build",
+          "title": "Dirty elements and the build owner",
+          "goal": "Add a dirty list to the mini framework and see how setState batches work into one rebuild.",
+          "minutes": 45,
+          "status": "written",
+          "file": "content/c04-three-trees/l13-dirty-build.md",
+          "concepts": ["dirty", "buildowner", "rebuild"],
+          "sources": [
+            { "path": "packages/flutter/lib/src/widgets/framework.dart", "line": 2949, "end_line": 2949, "label": "scheduleBuildFor" },
+            { "path": "packages/flutter/lib/src/widgets/framework.dart", "line": 3069, "end_line": 3073, "label": "buildScope" },
+            { "path": "packages/flutter/lib/src/widgets/framework.dart", "line": 5823, "end_line": 5835, "label": "performRebuild" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c05-layout-paint",
+      "title": "From objects to pixels: layout and painting",
+      "summary": "Teach the mini framework to measure boxes with constraints and produce a tiny paint tree.",
+      "intro": "content/c05-layout-paint/index.md",
+      "lessons": [
+        {
+          "id": "l14-constraints",
+          "title": "Mini layout: constraints in, sizes out",
+          "goal": "Add BoxConstraints and performLayout to the mini framework, and explain relayout boundaries.",
+          "minutes": 50,
+          "status": "written",
+          "file": "content/c05-layout-paint/l14-constraints.md",
+          "concepts": ["boxconstraints", "layout", "parent-data", "relayout-boundary"],
+          "sources": [
+            { "path": "packages/flutter/lib/src/rendering/box.dart", "line": 100, "end_line": 107, "label": "BoxConstraints" },
+            { "path": "packages/flutter/lib/src/rendering/object.dart", "line": 2810, "end_line": 2810, "label": "layout" },
+            { "path": "packages/flutter/lib/src/rendering/object.dart", "line": 1137, "end_line": 1137, "label": "flushLayout" }
+          ]
+        },
+        {
+          "id": "l15-paint-layers",
+          "title": "Mini painting: canvas, layers and a scene",
+          "goal": "Add painting traces and compositing layers, and explain what is actually sent to the GPU.",
+          "minutes": 50,
+          "status": "written",
+          "file": "content/c05-layout-paint/l15-paint-layers.md",
+          "concepts": ["canvas", "layer", "paintingcontext", "scene", "compositing", "pipeline-owner"],
+          "sources": [
+            { "path": "packages/flutter/lib/src/rendering/object.dart", "line": 3624, "end_line": 3624, "label": "paint" },
+            { "path": "packages/flutter/lib/src/widgets/binding.dart", "line": 1509, "end_line": 1516, "label": "paint and compositing phases" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c06-frame-loop",
+      "title": "The frame loop: who calls build?",
+      "summary": "Connect the mini framework to begin-frame/draw-frame callbacks, vsync and animations.",
+      "intro": "content/c06-frame-loop/index.md",
+      "lessons": [
+        {
+          "id": "l16-frame-loop",
+          "title": "Begin frame, draw frame, repeat",
+          "goal": "Run a loop that pumps animations, build, layout and paint, matching the SDK's 10 phases.",
+          "minutes": 50,
+          "status": "written",
+          "file": "content/c06-frame-loop/l16-frame-loop.md",
+          "concepts": ["platformdispatcher", "schedulerbinding", "frame-callback", "vsync", "drawframe"],
+          "sources": [
+            { "path": "packages/flutter/lib/src/widgets/binding.dart", "line": 1477, "end_line": 1532, "label": "10 phases of a frame" },
+            { "path": "packages/flutter/lib/src/scheduler/binding.dart", "line": 1226, "end_line": 1226, "label": "handleBeginFrame" },
+            { "path": "packages/flutter/lib/src/scheduler/binding.dart", "line": 1338, "end_line": 1338, "label": "handleDrawFrame" }
+          ]
+        },
+        {
+          "id": "l17-animation",
+          "title": "Tickers and animationControllers",
+          "goal": "Explain why animations register frame callbacks and add a tiny ticker to the mini loop.",
+          "minutes": 40,
+          "status": "written",
+          "file": "content/c06-frame-loop/l17-animation.md",
+          "concepts": ["ticker", "animation-controller"],
+          "sources": [
+            { "path": "packages/flutter/lib/src/widgets/binding.dart", "line": 1479, "end_line": 1485, "label": "animations in the frame phase list" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c07-input",
+      "title": "Input: how a tap finds its widget",
+      "summary": "Pointer events, hit testing and the gesture arena close the loop back to setState.",
+      "intro": "content/c07-input/index.md",
+      "lessons": [
+        {
+          "id": "l18-hit-test",
+          "title": "Pointer events, hit testing and the gesture arena",
+          "goal": "Add a mini hit test and gesture arena, and trace a tap to onTap and setState.",
+          "minutes": 50,
+          "status": "written",
+          "file": "content/c07-input/l18-hit-test.md",
+          "concepts": ["pointer-event", "hittest", "gesture-recognizer", "gesture-arena"],
+          "sources": [
+            { "path": "packages/flutter/lib/src/widgets/gesture_detector.dart", "line": 223, "end_line": 223, "label": "GestureDetector" },
+            { "path": "packages/flutter/lib/src/gestures/recognizer.dart", "line": 129, "end_line": 129, "label": "GestureRecognizer" },
+            { "path": "packages/flutter/lib/src/gestures/recognizer.dart", "line": 247, "end_line": 247, "label": "addPointer" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c08-engine",
+      "title": "The engine boundary: from Dart to the GPU",
+      "summary": "dart:ui, vsync, the C++ Animator, Skia and Impeller — what the framework hands off and why.",
+      "intro": "content/c08-engine/index.md",
+      "lessons": [
+        {
+          "id": "l19-engine",
+          "title": "dart:ui, the engine and the renderer",
+          "goal": "Read the real engine entry points and explain how a layer tree becomes pixels on a screen.",
+          "minutes": 45,
+          "status": "written",
+          "file": "content/c08-engine/l19-engine.md",
+          "concepts": ["dart-ui", "engine", "skia", "impeller", "embedder"],
+          "sources": [
+            { "path": "engine/src/flutter/shell/common/animator.cc", "line": 61, "end_line": 73, "label": "Animator::BeginFrame" },
+            { "path": "engine/src/flutter/shell/common/animator.cc", "line": 118, "end_line": 118, "label": "delegate call" },
+            { "path": "README.md", "line": 70, "end_line": 78, "label": "graphics backends and compilation" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c09-tools",
+      "title": "flutter_tools: what happens when you type flutter run",
+      "summary": "The CLI, device discovery, building, the resident runner and hot reload.",
+      "intro": "content/c09-tools/index.md",
+      "lessons": [
+        {
+          "id": "l20-flutter-run",
+          "title": "Inside flutter run",
+          "goal": "Trace the command from the shell script to the resident runner and explain hot reload.",
+          "minutes": 45,
+          "status": "written",
+          "file": "content/c09-tools/l20-flutter-run.md",
+          "concepts": ["flutter-tools", "flutter-command-runner", "build", "resident-runner"],
+          "sources": [
+            { "path": "packages/flutter_tools/lib/src/runner/flutter_command_runner.dart", "line": 53, "end_line": 53, "label": "FlutterCommandRunner" },
+            { "path": "packages/flutter_tools/lib/src/commands/run.dart", "line": 34, "end_line": 44, "label": "RunCommandBase" },
+            { "path": "packages/flutter_tools/lib/src/commands/run.dart", "line": 457, "end_line": 457, "label": "RunCommand" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c10-testing",
+      "title": "How Flutter tests itself",
+      "summary": "Widget tests, golden tests and DevTools — the safety net behind a framework.",
+      "intro": "content/c10-testing/index.md",
+      "lessons": [
+        {
+          "id": "l21-tests",
+          "title": "Widget tests, golden files and DevTools",
+          "goal": "Write a widget test, understand pumpWidget and read a golden test failure.",
+          "minutes": 45,
+          "status": "written",
+          "file": "content/c10-testing/l21-tests.md",
+          "concepts": ["widget-test", "golden-test", "devtools"],
+          "sources": [
+            { "path": "packages/flutter_test/lib/src/widget_tester.dart", "line": 541, "end_line": 541, "label": "WidgetTester" },
+            { "path": "packages/flutter_test/lib/src/widget_tester.dart", "line": 589, "end_line": 589, "label": "pumpWidget" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c11-wrapup",
+      "title": "Put it all together",
+      "summary": "Follow one tap from glass to GPU and back, then choose what to study next.",
+      "intro": "content/c11-wrapup/index.md",
+      "lessons": [
+        {
+          "id": "l22-trace",
+          "title": "One tap, end to end",
+          "goal": "Retell the entire pipeline in one diagram and know which real files to open next.",
+          "minutes": 30,
+          "status": "written",
+          "file": "content/c11-wrapup/l22-trace.md",
+          "concepts": [],
+          "sources": [
+            { "path": "packages/flutter/lib/src/widgets/binding.dart", "line": 1477, "end_line": 1532, "label": "full frame phases" }
+          ]
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    { "id": "flutter-sdk", "term": "Flutter SDK", "category": "tool", "definition": "The whole toolkit you install: the Dart framework, the engine, the flutter command and the libraries that build apps for many screens." },
+    { "id": "pixel", "term": "Pixel", "category": "concept", "definition": "A single tiny dot of colour on a screen; thousands of them together make the picture you see." },
+    { "id": "terminal", "term": "Terminal", "category": "tool", "definition": "A text window where you type commands to tell the computer what to do." },
+    { "id": "flutter-cli", "term": "flutter command", "category": "tool", "definition": "The program you type as `flutter` to create, build, run and test Flutter apps." },
+    { "id": "dart-sdk", "term": "Dart SDK", "category": "tool", "definition": "The compiler, runtime and core libraries that let a computer run Dart code." },
+    { "id": "dart-program", "term": "Dart program", "category": "language", "definition": "A text file ending in `.dart` containing instructions that Dart runs, starting at its `main()` function." },
+    { "id": "variable", "term": "Variable", "category": "language", "definition": "A named box that holds a value which your program can read or change." },
+    { "id": "data-type", "term": "Data type", "category": "language", "definition": "The kind of value something holds, such as text (String), a whole number (int) or true/false (bool)." },
+    { "id": "function", "term": "Function", "category": "language", "definition": "A reusable block of code with a name that you can call, sometimes with inputs, sometimes returning a result." },
+    { "id": "final-and-const", "term": "final and const", "category": "language", "definition": "Keywords for variables you set once and never change; const is fixed even before the program runs." },
+    { "id": "string-interpolation", "term": "String interpolation", "category": "language", "definition": "Putting `${...}` or `$name` inside a string so the value of a variable is inserted into the text." },
+    { "id": "conditional", "term": "Conditional", "category": "language", "definition": "Code using `if` and `else` that chooses which path to run based on a true/false test." },
+    { "id": "loop", "term": "Loop", "category": "language", "definition": "Code using `for` or `while` that repeats instructions without writing them again." },
+    { "id": "list", "term": "List", "category": "language", "definition": "An ordered collection of values, read by position with an index like `items[0]`." },
+    { "id": "map", "term": "Map", "category": "language", "definition": "A collection that stores values under keys, like a dictionary mapping a word to its meaning." },
+    { "id": "null-aware-operator", "term": "Null-aware operator (??)", "category": "language", "definition": "An operator that uses the value on the left unless it is null, in which case it uses the value on the right." },
+    { "id": "class", "term": "Class", "category": "language", "definition": "A blueprint describing the fields (data) and methods (behaviour) that objects of this kind have." },
+    { "id": "object", "term": "Object", "category": "language", "definition": "One actual instance created from a class, with its own values in the fields." },
+    { "id": "field", "term": "Field", "category": "language", "definition": "A variable that belongs to an object, holding part of its data." },
+    { "id": "method", "term": "Method", "category": "language", "definition": "A function that belongs to a class or object." },
+    { "id": "constructor", "term": "Constructor", "category": "language", "definition": "Special code that runs when you create a new object and sets its starting values." },
+    { "id": "immutability", "term": "Immutable", "category": "pattern", "definition": "An object whose fields cannot change after it is created; Flutter widgets are immutable descriptions." },
+    { "id": "inheritance", "term": "Inheritance", "category": "language", "definition": "When one class (`extends`) reuses the fields and methods of another class and adds its own." },
+    { "id": "abstract-class", "term": "Abstract class", "category": "language", "definition": "A class you cannot create directly; it exists to define what its children must provide." },
+    { "id": "interface", "term": "Interface", "category": "language", "definition": "A promise of which methods a class must have; in Dart every class can be used as one with `implements`." },
+    { "id": "mixin", "term": "Mixin", "category": "language", "definition": "A reusable set of methods you can add to a class with `with` without being its parent." },
+    { "id": "generic", "term": "Generic type", "category": "language", "definition": "A type placeholder like `<T>` that lets one class work with many kinds of values while staying type-safe." },
+    { "id": "null-safety", "term": "Null safety", "category": "language", "definition": "Dart's rule that a variable cannot hold `null` unless its type ends with `?`." },
+    { "id": "future", "term": "Future", "category": "language", "definition": "An object representing a result that will arrive later, like a promise of a value." },
+    { "id": "async-await", "term": "async and await", "category": "language", "definition": "Keywords that let you write code which waits for a Future while looking like ordinary step-by-step code." },
+    { "id": "widget", "term": "Widget", "category": "framework", "definition": "An immutable description of part of the screen: what it should look like and what settings it uses." },
+    { "id": "widget-tree", "term": "Widget tree", "category": "framework", "definition": "The parent-child arrangement of widgets, where a parent can contain children and children can contain more children." },
+    { "id": "runapp", "term": "runApp", "category": "framework", "definition": "The function that takes your root widget, starts the framework bindings and mounts the first tree." },
+    { "id": "materialapp", "term": "MaterialApp", "category": "framework", "definition": "The ready-made root widget that supplies material design styling, themes, routes and a navigator." },
+    { "id": "hot-reload", "term": "Hot reload", "category": "tool", "definition": "Sending changed Dart code into a running app so the screen updates without restarting and losing state." },
+    { "id": "statelesswidget", "term": "StatelessWidget", "category": "framework", "definition": "A widget that never changes once built; it only describes the screen from its fields." },
+    { "id": "statefulwidget", "term": "StatefulWidget", "category": "framework", "definition": "A widget whose State object can change over time and rebuild the screen." },
+    { "id": "state", "term": "State", "category": "framework", "definition": "The changeable data belonging to a StatefulWidget, stored in a separate object that survives rebuilds." },
+    { "id": "setstate", "term": "setState", "category": "framework", "definition": "The method that changes state data and marks the widget as needing a rebuild on the next frame." },
+    { "id": "buildcontext", "term": "BuildContext", "category": "framework", "definition": "The location of a widget in the tree, used to find inherited data and the size of the available space." },
+    { "id": "key", "term": "Key", "category": "framework", "definition": "An optional identity for a widget that helps Flutter decide whether to reuse an element when children move." },
+    { "id": "constraints", "term": "Constraints", "category": "framework", "definition": "The min and max size a parent allows a child to have; children choose their size inside them." },
+    { "id": "row-column", "term": "Row and Column", "category": "framework", "definition": "Layout widgets that place their children side by side horizontally or stacked vertically." },
+    { "id": "scaffold", "term": "Scaffold", "category": "framework", "definition": "The basic material page structure holding an app bar, body, floating button and drawers." },
+    { "id": "framework-layers", "term": "Framework layers", "category": "framework", "definition": "The stacked libraries (foundation, painting, rendering, widgets, material/cupertino) that build on each other." },
+    { "id": "foundation", "term": "Foundation layer", "category": "framework", "definition": "The lowest Dart layer: diagnostics, listeners and basic change-notification classes." },
+    { "id": "painting-layer", "term": "Painting layer", "category": "framework", "definition": "The layer that draws text, colours, images and shapes using the low-level canvas API." },
+    { "id": "rendering-layer", "term": "Rendering layer", "category": "framework", "definition": "The layer that decides sizes and positions with render objects, then paints them into layers." },
+    { "id": "binding", "term": "Binding", "category": "framework", "definition": "A singleton class that connects the Dart framework to the engine and owns one part of the frame pipeline." },
+    { "id": "element", "term": "Element", "category": "framework", "definition": "A live instance of a widget at one place in the tree; it holds the links to parent and child and tracks dirty state." },
+    { "id": "renderobject", "term": "RenderObject", "category": "framework", "definition": "A node that knows how to measure, lay out, hit test and paint itself." },
+    { "id": "reconciliation", "term": "Reconciliation", "category": "pattern", "definition": "Comparing the new widget tree with the old one and updating existing elements instead of throwing them away." },
+    { "id": "dirty", "term": "Dirty", "category": "framework", "definition": "Marked as needing work (build, layout or paint) on the next frame." },
+    { "id": "buildowner", "term": "BuildOwner", "category": "framework", "definition": "The object that keeps the list of dirty elements and rebuilds them inside a build scope." },
+    { "id": "rebuild", "term": "Rebuild", "category": "framework", "definition": "Running build() again to produce a fresh widget configuration for an element." },
+    { "id": "boxconstraints", "term": "BoxConstraints", "category": "framework", "definition": "The min/max width and height passed to a box render object during layout." },
+    { "id": "layout", "term": "Layout", "category": "framework", "definition": "The phase where each render object chooses its size and position based on constraints from its parent." },
+    { "id": "parent-data", "term": "ParentData", "category": "framework", "definition": "Extra information a parent stores on each child, such as the child's offset." },
+    { "id": "relayout-boundary", "term": "Relayout boundary", "category": "pattern", "definition": "A render object whose size change cannot affect its parent, so layout work can stop there." },
+    { "id": "canvas", "term": "Canvas", "category": "framework", "definition": "The low-level drawing surface that records commands like drawLine and drawRect." },
+    { "id": "layer", "term": "Layer", "category": "framework", "definition": "A piece of painted output that can be composited independently, often moved cheaply on the GPU." },
+    { "id": "paintingcontext", "term": "PaintingContext", "category": "framework", "definition": "The object a render object uses to paint children and create layers during the paint phase." },
+    { "id": "scene", "term": "Scene", "category": "framework", "definition": "The final package of layers sent to the engine to be drawn on screen." },
+    { "id": "compositing", "term": "Compositing", "category": "framework", "definition": "Combining painted layers into one final scene for the GPU." },
+    { "id": "pipeline-owner", "term": "PipelineOwner", "category": "framework", "definition": "The object that collects dirty render objects and flushes layout, compositing bits, paint and semantics in order." },
+    { "id": "platformdispatcher", "term": "PlatformDispatcher", "category": "framework", "definition": "The dart:ui object that delivers engine callbacks such as onBeginFrame, onDrawFrame and pointer events." },
+    { "id": "schedulerbinding", "term": "SchedulerBinding", "category": "framework", "definition": "The binding that turns engine frame callbacks into scheduled frames and post-frame callbacks." },
+    { "id": "frame-callback", "term": "Frame callback", "category": "framework", "definition": "A function the framework registers to be called at a specific point in the next frame." },
+    { "id": "vsync", "term": "Vsync", "category": "concept", "definition": "The screen's refresh signal; the engine waits for it so a new frame starts exactly when the display is ready." },
+    { "id": "drawframe", "term": "drawFrame", "category": "framework", "definition": "The method that pumps the widget and rendering pipelines to create one frame." },
+    { "id": "ticker", "term": "Ticker", "category": "framework", "definition": "A clock that calls a function once per frame while an animation is running." },
+    { "id": "animation-controller", "term": "AnimationController", "category": "framework", "definition": "An object that drives an animation's value over time using a Ticker." },
+    { "id": "pointer-event", "term": "Pointer event", "category": "framework", "definition": "A message from the screen saying a finger, mouse or stylus went down, moved or went up." },
+    { "id": "hittest", "term": "Hit test", "category": "framework", "definition": "Walking the render tree from the top down to find which objects contain a touch position." },
+    { "id": "gesture-recognizer", "term": "GestureRecognizer", "category": "framework", "definition": "An object that watches pointer events and decides whether they form a gesture such as a tap or drag." },
+    { "id": "gesture-arena", "term": "Gesture arena", "category": "framework", "definition": "The competition recognizers enter so exactly one of them wins when several gestures could match." },
+    { "id": "dart-ui", "term": "dart:ui", "category": "library", "definition": "The lowest Dart library, talking directly to the engine for painting, windows and frame callbacks." },
+    { "id": "engine", "term": "Flutter engine", "category": "framework", "definition": "The C++ runtime that hosts Dart, receives platform events, schedules frames and rasterises layers." },
+    { "id": "skia", "term": "Skia", "category": "library", "definition": "The 2D graphics library that turns painting commands into pixels on many platforms." },
+    { "id": "impeller", "term": "Impeller", "category": "library", "definition": "Flutter's newer graphics backend designed for predictable frame times." },
+    { "id": "embedder", "term": "Embedder", "category": "framework", "definition": "The platform-specific host (Android, iOS, desktop, web) that creates the engine and supplies a surface to draw on." },
+    { "id": "flutter-tools", "term": "flutter_tools", "category": "tool", "definition": "The Dart package implementing the `flutter` command: build, devices, run, test and more." },
+    { "id": "flutter-command-runner", "term": "FlutterCommandRunner", "category": "tool", "definition": "The class that parses what you typed and picks the right Flutter command to run." },
+    { "id": "build", "term": "Build", "category": "tool", "definition": "Compiling Dart and native code into an app package that a device can install." },
+    { "id": "resident-runner", "term": "Resident runner", "category": "tool", "definition": "The part of flutter run that stays connected to the app so it can hot reload and hot restart." },
+    { "id": "widget-test", "term": "Widget test", "category": "tool", "definition": "A test that pumps widgets in a fake framework environment and checks what appears on the test screen." },
+    { "id": "golden-test", "term": "Golden test", "category": "tool", "definition": "A test that compares a rendered image with a saved reference picture to catch visual changes." },
+    { "id": "devtools", "term": "DevTools", "category": "tool", "definition": "The browser-based suite for inspecting widget trees, performance, memory and network in a Flutter app." }
+  ],
+  "appendix": [
+    { "id": "analysis", "title": "Project analysis", "file": "content/analysis.md" }
+  ]
+}

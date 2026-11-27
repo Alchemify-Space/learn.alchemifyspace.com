@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "command": "finalize",
+  "course": "flutter-internals",
+  "at": "2026-11-27T19:45:26.704Z",
+  "gates": {
+    "check": "pass",
+    "build": "pass",
+    "verify": "pass"
+  },
+  "stats": {
+    "chapters": 11,
+    "lessons": 22,
+    "written": 22,
+    "planned": 0,
+    "words": 19178,
+    "codeBlocks": 195,
+    "repoCode": 15,
+    "minutes": 895,
+    "concepts": 88
+  },
+  "errors": [],
+  "warnings": [],
+  "status": {
+    "chapters": [
+      {
+        "no": 1,
+        "id": "c01-basics",
+        "title": "Start from zero: tools and your first Dart program",
+        "lessons": 3,
+        "written": 3
+      },
+      {
+        "no": 2,
+        "id": "c02-dart-deep",
+        "title": "Dart building blocks the framework is made of",
+        "lessons": 4,
+        "written": 4
+      },
+      {
+        "no": 3,
+        "id": "c03-first-app",
+        "title": "Your first real Flutter app (mobile development)",
+        "lessons": 3,
+        "written": 3
+      },
+      {
+        "no": 4,
+        "id": "c04-three-trees",
+        "title": "Inside the framework: the three trees",
+        "lessons": 3,
+        "written": 3
+      },
+      {
+        "no": 5,
+        "id": "c05-layout-paint",
+        "title": "From objects to pixels: layout and painting",
+        "lessons": 2,
+        "written": 2
+      },
+      {
+        "no": 6,
+        "id": "c06-frame-loop",
+        "title": "The frame loop: who calls build?",
+        "lessons": 2,
+        "written": 2
+      },
+      {
+        "no": 7,
+        "id": "c07-input",
+        "title": "Input: how a tap finds its widget",
+        "lessons": 1,
+        "written": 1
+      },
+      {
+        "no": 8,
+        "id": "c08-engine",
+        "title": "The engine boundary: from Dart to the GPU",
+        "lessons": 1,
+        "written": 1
+      },
+      {
+        "no": 9,
+        "id": "c09-tools",
+        "title": "flutter_tools: what happens when you type flutter run",
+        "lessons": 1,
+        "written": 1
+      },
+      {
+        "no": 10,
+        "id": "c10-testing",
+        "title": "How Flutter tests itself",
+        "lessons": 1,
+        "written": 1
+      },
+      {
+        "no": 11,
+        "id": "c11-wrapup",
+        "title": "Put it all together",
+        "lessons": 1,
+        "written": 1
+      }
+    ],
+    "total": 22,
+    "written": 22,
+    "next": null
+  },
+  "site": {
+    "path": "/Users/javeedishaq/flutter/.learn-alchemy/flutter-internals/site/index.html",
+    "mode": "single",
+    "bytes": 588955,
+    "pages": 36,
+    "files": 1
+  },
+  "ok": true
+}
