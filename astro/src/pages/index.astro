@@ -1,0 +1,305 @@
+---
+import Base from "../layouts/Base.astro";
+
+const chapters = [
+  { id: "shuru", number: "01", title: "Astro kya hai?", time: "Bunyadi baat" },
+  { id: "setup", number: "02", title: "Project chalao", time: "Pehla qadam" },
+  { id: "naqsha", number: "03", title: "Project ka naqsha", time: "Files samjho" },
+  { id: "pages", number: "04", title: "Pages aur routes", time: "URL banao" },
+  { id: "components", number: "05", title: "Components aur props", time: "Code dobara use karo" },
+  { id: "data", number: "06", title: "Data aur loops", time: "Quotes dikhao" },
+  { id: "dynamic", number: "07", title: "Dynamic pages", time: "Har quote ka page" },
+  { id: "javascript", number: "08", title: "JavaScript aur TypeScript", time: "Interaction samjho" },
+  { id: "build", number: "09", title: "Build aur deploy", time: "Website publish karo" },
+  { id: "practice", number: "10", title: "Practice aur quiz", time: "Khud karke dekho" },
+];
+
+const snippets = {
+  setup: `npm install
+npm run dev`,
+  page: `---
+const naam = "Dost";
+---
+
+<h1>Assalam-o-alaikum, {naam}!</h1>
+<p>Astro seekhna shuru karte hain.</p>`,
+  component: `---
+interface Props {
+  naam: string;
+}
+const { naam } = Astro.props;
+---
+
+<p>Assalam-o-alaikum, {naam}!</p>`,
+  usage: `---
+import Salam from "../components/Salam.astro";
+---
+
+<Salam naam="Dost" />`,
+  data: `---
+import { quotes } from "../lib/data";
+---
+
+<ul>
+  {quotes.map((quote) => (
+    <li>{quote.roman}</li>
+  ))}
+</ul>`,
+  dynamic: `export function getStaticPaths() {
+  return quotes.map((q) => ({
+    params: { slug: q.slug },
+    props: { q },
+  }));
+}
+const { q } = Astro.props;`,
+  javascript: `<button id="salam">Click karo</button>
+<p id="paigham"></p>
+
+<script>
+  const button = document.querySelector("#salam");
+  const paigham = document.querySelector("#paigham");
+  button?.addEventListener("click", () => {
+    if (paigham) paigham.textContent = "Shabash!";
+  });
+</script>`,
+  typescript: `// JavaScript
+const naam = "Dost";
+
+// TypeScript: string ka matlab text hai
+const naam: string = "Dost";`,
+  build: `npm run build
+npm run preview`,
+};
+---
+
+<Base
+  title="Astro Seekho | Roman Urdu Beginner Guide"
+  description="Astro ko bilkul shuru se Roman Urdu mein seekhein, LumoLifts project ki asal misaalon aur practice ke saath."
+>
+  <div class="learn">
+    <div class="learn-wrap">
+      <header class="learn-hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> AAP KA ASTRO STARTER GUIDE</p>
+          <h1>Astro seekho.<br /><span>Apni raftaar se.</span></h1>
+          <p class="intro">Coding mein naye ho? Koi baat nahi. Hum alag LumoLifts project ki misaalon se, ek ek cheez bilkul aasaan Roman Urdu mein samjhenge.</p>
+          <div class="hero-actions">
+            <a class="learn-button" href="#shuru">Pehla sabaq shuru karein <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#chapters">Saare sabaq dekhein ↓</a>
+          </div>
+          <p class="hero-note">Kisi experience ki zaroorat nahi <span>·</span> Asal project ki misaalein</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="art-card">
+            <div class="art-top"><span></span><span></span><span></span><small>pehla-page.astro</small></div>
+            <div class="art-code"><span>---</span><br /><i>const</i> naam = <b>"Dost"</b>;<br /><span>---</span><br /><br />&lt;h1&gt;<br />&nbsp; Salam, <em>{'{naam}'}</em>!<br />&lt;/h1&gt;</div>
+            <div class="art-result"><small>BROWSER MEIN</small><strong>Salam, Dost! <span>✦</span></strong></div>
+          </div>
+          <div class="art-star star-one">✦</div><div class="art-star star-two">✳</div>
+        </div>
+      </header>
+
+      <div class="course-info">
+        <div><strong>10</strong><span>chotay sabaq</span></div>
+        <div><strong>01</strong><span>asal project</span></div>
+        <div><strong>∞</strong><span>practice ke mauqay</span></div>
+        <p>Parho. Samjho. Phir khud karke dekho. <span>✦</span></p>
+      </div>
+
+      <div class="course-layout">
+        <aside class="sidebar" id="chapters">
+          <p class="side-label">Aap ka learning path</p>
+          <h2>Chaliye shuru<br />karte hain.</h2>
+          <p class="side-intro">Neeche diye gaye sabaq tarteeb se parhein, ya jis topic ki zaroorat ho us par jaayein.</p>
+          <nav aria-label="Sabaq ki fehrist">
+            {chapters.map((chapter) => (
+              <a href={`#${chapter.id}`}><span>{chapter.number}</span><div><strong>{chapter.title}</strong><small>{chapter.time}</small></div><b aria-hidden="true">↗</b></a>
+            ))}
+          </nav>
+          <div class="side-tip"><span>✳</span><p><strong>Yaad rakhein</strong><br />Seekhne ka best tareeqa: code khud likh kar dekhna!</p></div>
+        </aside>
+
+        <div class="lessons">
+          <div class="lesson-heading"><div><p class="eyebrow">CHALIYE SEEKHTE HAIN</p><h2>Ek qadam, ek sabaq.</h2></div><span>BEGINNER FRIENDLY ✦</span></div>
+
+          <section class="lesson" id="shuru">
+            <div class="lesson-top"><span>01</span><p>PEHLE BUNYAAD SAMJHEIN</p></div>
+            <h2>Astro kya hai?</h2>
+            <p>Astro ek tool hai jo website banane mein madad karta hai. Aap files mein apna content aur design likhte hain; Astro unhein browser ke liye web pages mein badal deta hai.</p>
+            <div class="callout"><strong>Aasaan misaal</strong><p>Astro ko ek kitchen samjho: aap ingredients (text, images aur code) dete ho, aur Astro unse taiyar website banata hai.</p></div>
+            <p>Alag LumoLifts project mein Astro se quotes, topics aur videos ki website bani hai. Yeh learning website us project se alag hai; neeche diye gaye sabaq LumoLifts ki files ki misaalein hain. Browser aakhir mein HTML aur CSS dekhta hai. Jahan interaction chahiye, wahan JavaScript bhi istemal hoti hai.</p>
+            <div class="takeaway"><span>✦</span> <strong>Yaad rakho:</strong> Astro website banane ka tool hai; yeh khud browser nahi hai.</div>
+          </section>
+
+          <section class="lesson" id="setup">
+            <div class="lesson-top"><span>02</span><p>APNI SCREEN PAR DEKHEIN</p></div>
+            <h2>Project kaise chalayein?</h2>
+            <p>Terminal woh jagah hai jahan aap computer ko text mein commands dete hain. Pehle Node.js install karein, phir terminal mein alag <code>lumolifts.github.io</code> project ke folder tak jaayein, is learning website ke folder mein nahi. LumoLifts ka deploy setup Node.js 24 use karta hai.</p>
+            <pre><code>{snippets.setup}</code></pre>
+            <ol>
+              <li><code>npm install</code> project ke zaroori packages install karta hai. Aam tor par yeh pehli dafa chalana hota hai.</li>
+              <li><code>npm run dev</code> local development server shuru karta hai.</li>
+              <li>Terminal mein dikhaya gaya address, aam tor par <code>http://localhost:4321</code>, browser mein kholein. Server band karne ke liye terminal mein <code>Ctrl + C</code> dabayein.</li>
+            </ol>
+            <div class="callout"><strong>Khud karke dekho</strong><p>Behtar hai LumoLifts project ki alag local copy par practice karein. Kisi page ka text badal kar save karein aur browser mein tabdeeli dekhein. Practice ko live website par publish na karein.</p></div>
+          </section>
+
+          <section class="lesson" id="naqsha">
+            <div class="lesson-top"><span>03</span><p>FOLDERS SE DOSTI</p></div>
+            <h2>Project ka naqsha</h2>
+            <p>Folder ko almari aur file ko uske andar rakhi cheez samjho. Yeh LumoLifts project ke folders hain, learning website ke nahi:</p>
+            <div class="file-list">
+              <div><code>src/pages/</code><span>Website ke pages; har file se ek route ban sakta hai.</span></div>
+              <div><code>src/components/</code><span>Chotay, dobara istemal hone wale UI ke hissay.</span></div>
+              <div><code>src/layouts/Base.astro</code><span>Pages ka common dhaancha: header, footer aur baqi shared cheezein.</span></div>
+              <div><code>src/data/</code><span>Quotes, topics aur site settings ki JSON files.</span></div>
+              <div><code>src/lib/</code><span>Data ko taiyar karne aur videos laane wala code.</span></div>
+              <div><code>src/styles/global.css</code><span>Rang, spacing aur website ka shared design.</span></div>
+              <div><code>public/</code><span>Images aur doosri files jo website par seedha milti hain.</span></div>
+            </div>
+            <p><code>package.json</code> commands aur dependencies ki list rakhta hai. Dependency se murad doosra software hai jiski project ko zaroorat hoti hai.</p>
+          </section>
+
+          <section class="lesson" id="pages">
+            <div class="lesson-top"><span>04</span><p>FILE SE WEB PAGE TAK</p></div>
+            <h2>Pages aur routes</h2>
+            <p>Route website ka address wala hissa hota hai. Is project mein <code>src/pages/index.astro</code> home page hai (<code>/</code>) aur <code>src/pages/about.astro</code> about page hai (<code>/about/</code>).</p>
+            <p>Naya page seekhne ke liye <code>src/pages/salam.astro</code> banayein aur yeh likhein:</p>
+            <pre><code>{snippets.page}</code></pre>
+            <p>Ab <code>http://localhost:4321/salam/</code> kholein. Do <code>---</code> lines ke darmiyan wala hissa <strong>frontmatter</strong> hai: yahan page ke liye code likhte hain. Neeche HTML hai. <code>{'{naam}'}</code> ka matlab hai: yahan <code>naam</code> ki value dikhao. <code>&lt;h1&gt;</code> bari heading aur <code>&lt;p&gt;</code> paragraph hai.</p>
+            <div class="takeaway"><span>✦</span> Practice ke baad test file hata sakte hain. Project ke baqi pages common design ke liye <code>Base</code> layout use karte hain.</div>
+          </section>
+
+          <section class="lesson" id="components">
+            <div class="lesson-top"><span>05</span><p>EK BAAR BANAO, BAAR BAAR LAGAO</p></div>
+            <h2>Component aur props</h2>
+            <p>Component page ka ek chota hissa hai, jaise LEGO ka tukra. Is project ka <code>QuoteList.astro</code> quotes ki list banata hai aur mukhtalif pages par use hota hai.</p>
+            <p>Practice ke liye <code>src/components/Salam.astro</code> banayein:</p>
+            <pre><code>{snippets.component}</code></pre>
+            <p>Ab apne <code>src/pages/salam.astro</code> mein ise use karein:</p>
+            <pre><code>{snippets.usage}</code></pre>
+            <p><code>import</code> doosri file se component laata hai. <code>naam="Dost"</code> ek <strong>prop</strong> hai: parent page component ko information deta hai. <code>Astro.props</code> se component woh information leta hai. <code>interface Props</code> TypeScript ko batata hai ke <code>naam</code> text (<code>string</code>) hona chahiye.</p>
+            <div class="callout"><strong>Layout bhi ek component hai</strong><p><code>Base.astro</code> mein <code>&lt;slot /&gt;</code> us jagah ko kehte hain jahan har page ka apna content aata hai.</p></div>
+          </section>
+
+          <section class="lesson" id="data">
+            <div class="lesson-top"><span>06</span><p>DATA KO SCREEN PAR LAAYEIN</p></div>
+            <h2>Data, JSON aur loops</h2>
+            <p>Data matlab maloomat. <code>src/data/quotes.json</code> mein har quote ki maloomat hai, jaise <code>slug</code>, <code>ur</code>, <code>roman</code> aur <code>en</code>. JSON data likhne ka ek format hai. <code>src/lib/data.ts</code> is data ko import karke doosri files ko deta hai.</p>
+            <p>Yeh misaal kisi page mein Roman Urdu quotes ki list dikhati hai:</p>
+            <pre><code>{snippets.data}</code></pre>
+            <p><code>quotes</code> ek array yani list hai. <code>map</code> list ki har cheez par chalta hai: har <code>quote</code> ke liye ek <code>&lt;li&gt;</code> (list item) banta hai. Dot in <code>quote.roman</code> us quote ka <code>roman</code> hissa nikaalta hai.</p>
+            <div class="callout"><strong>Is project ka khaas rule</strong><p>Asal quote data ko mumkin ho to haath se edit na karein. Project ke README ke mutabiq, agar parent project maujood ho to uska <code>lumo.py</code> tool use karein.</p></div>
+          </section>
+
+          <section class="lesson" id="dynamic">
+            <div class="lesson-top"><span>07</span><p>EK TEMPLATE, BOHAT SE PAGES</p></div>
+            <h2>Dynamic pages aur slug</h2>
+            <p>Slug URL mein kisi cheez ka naam hota hai, jaise <code>/q/jaise-ho-waise-raho/</code> mein <code>jaise-ho-waise-raho</code>. Har quote ke liye alag file likhne ke bajaye, project <code>src/pages/q/[slug].astro</code> ka template use karta hai.</p>
+            <pre><code>{snippets.dynamic}</code></pre>
+            <p>Build ke waqt <code>getStaticPaths</code> har quote ke liye ek route taiyar karta hai. <code>params.slug</code> URL ka hissa deta hai; <code>props.q</code> us page ko quote ka data deta hai. Template phir <code>q.ur</code> aur doosri values dikhata hai. Topics ke liye bhi aisa hi template hai: <code>src/pages/topic/[slug].astro</code>.</p>
+          </section>
+
+          <section class="lesson" id="javascript">
+            <div class="lesson-top"><span>08</span><p>BUTTON KO KAAM KARWAO</p></div>
+            <h2>JavaScript aur TypeScript</h2>
+            <p>HTML content dikhata hai, CSS usay sajati hai, aur JavaScript click jaisi actions par kaam kar sakti hai. Frontmatter page banne ke waqt chalta hai; browser mein click sunne ke liye page ke <code>&lt;script&gt;</code> mein code likhein:</p>
+            <pre><code>{snippets.javascript}</code></pre>
+            <p><code>querySelector</code> page par element dhoondta hai. <code>addEventListener</code> click ka intezar karta hai; click par function message badalta hai. <code>?.</code> aur <code>if</code> yahan missing element ko safely handle karte hain. Is project ke home page par &ldquo;Next quote&rdquo; bhi browser-side script se kaam karta hai.</p>
+            <p>TypeScript, JavaScript mein types jorta hai, taake code likhte waqt ghalti pakarna aasaan ho. Dono ki misaal:</p>
+            <pre><code>{snippets.typescript}</code></pre>
+            <p>Dono mein <code>naam</code> text rakhta hai. TypeScript ka <code>: string</code> batata hai ke value text honi chahiye; yeh type annotation JavaScript mein nahi likhte. Project ki <code>.ts</code> files aur Astro frontmatter mein TypeScript istemal hoti hai.</p>
+          </section>
+
+          <section class="lesson" id="build">
+            <div class="lesson-top"><span>09</span><p>DUNIYA KO DIKHANE SE PEHLE</p></div>
+            <h2>Build aur deploy</h2>
+            <p>Build ka matlab website ki publish hone wali files taiyar karna hai. Project folder mein yeh commands chalayein:</p>
+            <pre><code>{snippets.build}</code></pre>
+            <p>Pehli command website ko <code>dist/</code> mein banati hai. Doosri us build ka local preview deti hai; terminal mein diya gaya address kholein. Preview band karne ke liye <code>Ctrl + C</code> dabayein.</p>
+            <p>Is project mein GitHub Actions, <code>main</code> branch par push hone par aur rozana schedule par, site ko build karke GitHub Pages par deploy karta hai. Workflow <code>.github/workflows/deploy.yml</code> mein hai. Sirf local file save karne se online site update nahi hoti.</p>
+          </section>
+
+          <section class="lesson practice" id="practice">
+            <div class="lesson-top"><span>10</span><p>AB AAP KI BAARI</p></div>
+            <h2>Thori practice ho jaaye?</h2>
+            <p>Galti hona learning ka hissa hai. Yeh kaam LumoLifts project ki alag local practice copy mein karein, taake live website par test pages publish na hon:</p>
+            <ol>
+              <li><strong>Apna page:</strong> <code>src/pages/salam.astro</code> banayein aur usmein apna naam dikhayein.</li>
+              <li><strong>Apna component:</strong> upar wala <code>Salam</code> component bana kar prop mein koi aur naam dein.</li>
+              <li><strong>Apni list:</strong> data wali misaal se Roman quotes dikhayein, phir <code>quote.roman</code> ko <code>quote.en</code> se badal kar farq dekhein.</li>
+            </ol>
+            <p>Practice ke baad temporary files hata dein agar unhein website par publish nahi karna chahte. Phir <code>npm run build</code> se check karein.</p>
+            <h3>Khud ko check karein</h3>
+            <details><summary><code>src/pages/about.astro</code> kis URL par dikhta hai?</summary><p><code>/about/</code> par. Astro file ke naam se route banata hai.</p></details>
+            <details><summary>Prop ka kya kaam hai?</summary><p>Parent se component tak information pohanchana, jaise <code>naam="Dost"</code>.</p></details>
+            <details><summary><code>map</code> kya karta hai?</summary><p>List ki har item se ek naya result banata hai; misaal mein har quote ka list item.</p></details>
+            <div class="finish"><span>✦</span><div><strong>Shabash, aap ne pehla safar mukammal kiya!</strong><p>Ab project ki files khol kar in concepts ko dhoondhein. Har chota qadam progress hai.</p></div></div>
+          </section>
+
+          <div class="resources">
+            <p>AGLA QADAM</p><h2>Aur seekhna hai?</h2>
+            <p>Astro ki official documentation mein mazeed examples hain. Documentation English mein hai; is guide ko saath rakh kar parh sakte hain.</p>
+            <a href="https://docs.astro.build/en/getting-started/" target="_blank" rel="noopener">Astro documentation kholein ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .learn { --ink: #edeef8; --soft: #b7bad1; --accent: #c1a8ff; --edge: rgba(195, 183, 243, .15); color: var(--ink); }
+  .learn-wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+  .learn-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: center; min-height: 490px; padding: 45px 0 55px; }
+  .eyebrow { color: #cdb9ff; font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+  .dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #d3baff; box-shadow: 0 0 14px #b58aff; }
+  .hero-copy h1 { margin: 20px 0; font-size: clamp(42px, 5.7vw, 70px); letter-spacing: -.055em; line-height: 1.12; }
+  .hero-copy h1 span { color: #c5acff; }
+  .intro { max-width: 520px; color: var(--soft); font-size: 16px; line-height: 1.85; }
+  .hero-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 30px; }
+  .learn-button { display: inline-flex; gap: 20px; align-items: center; padding: 15px 19px; border-radius: 9px; background: #cbb5ff; color: #1b1234; font-weight: 800; font-size: 13px; text-decoration: none; }
+  .learn-button:hover { background: #e0d2ff; }
+  .text-link { color: #e2d5ff; font-size: 13px; font-weight: 600; text-decoration: none; }
+  .hero-note { margin-top: 25px; color: #9c9fb8; font-size: 11px; line-height: 1.6; }
+  .hero-note span { padding: 0 7px; color: #c7a5ff; }
+  .hero-art { position: relative; display: grid; place-items: center; min-height: 350px; }
+  .orbit { position: absolute; border: 1px solid rgba(201, 177, 255, .13); border-radius: 50%; }
+  .orbit-one { width: 320px; height: 320px; }
+  .orbit-two { width: 410px; height: 410px; }
+  .art-card { position: relative; width: min(330px, 90%); padding: 18px; border: 1px solid rgba(217, 197, 255, .25); border-radius: 14px; background: #1a1637; box-shadow: 0 25px 80px rgba(0,0,0,.35), 0 0 80px rgba(158,112,255,.13); transform: rotate(3deg); }
+  .art-top { display: flex; align-items: center; gap: 5px; padding-bottom: 16px; border-bottom: 1px solid var(--edge); }
+  .art-top span { width: 7px; height: 7px; border-radius: 50%; background: #795c91; }
+  .art-top span:first-child { background: #ed8f9b; }
+  .art-top small { margin-left: auto; color: #aaa5c3; font-size: 10px; }
+  .art-code { padding: 20px 4px; color: #c9cce0; font: 13px/1.8 ui-monospace, monospace; }
+  .art-code span { color: #77718d; }.art-code i { color: #c9a8ff; font-style: normal; }.art-code b { color: #9ed5bc; font-weight: normal; }.art-code em { color: #f2c382; font-style: normal; }
+  .art-result { display: grid; gap: 8px; padding: 16px; border-radius: 8px; background: #262142; }
+  .art-result small { color: #aaa3c1; font-size: 9px; letter-spacing: .12em; }.art-result strong { font-size: 18px; }.art-result strong span { color: #e6bf78; }
+  .art-star { position: absolute; color: #d9c2ff; }.star-one { top: 8%; right: 12%; font-size: 28px; }.star-two { bottom: 8%; left: 8%; font-size: 20px; color: #e6bf78; }
+  .course-info { display: flex; align-items: center; gap: 48px; padding: 24px 28px; border: 1px solid var(--edge); border-radius: 13px; background: rgba(255,255,255,.035); }
+  .course-info div { display: grid; gap: 4px; }.course-info strong { color: #d2bdff; font-size: 22px; }.course-info span { color: var(--soft); font-size: 11px; }.course-info p { margin: 0 0 0 auto; color: #b8b2ca; font-size: 12px; line-height: 1.6; }.course-info p span { color: #e4be7a; }
+  .course-layout { display: grid; grid-template-columns: 255px minmax(0, 1fr); gap: 60px; padding: 78px 0 90px; align-items: start; }
+  .sidebar { position: sticky; top: 24px; min-width: 0; }.lessons { min-width: 0; }.side-label, .resources > p:first-child { color: #c5adfa; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .sidebar h2 { margin: 14px 0; font-size: 25px; line-height: 1.2; letter-spacing: -.03em; }.side-intro { color: #a8abc1; font-size: 12px; line-height: 1.8; }
+  .sidebar nav { display: grid; gap: 2px; margin-top: 22px; font-size: inherit; }
+  .sidebar nav a { display: flex; align-items: center; gap: 12px; padding: 10px 8px; border-radius: 8px; color: #c8c8da; text-decoration: none; }.sidebar nav a:hover { background: rgba(196,170,255,.09); color: #fff; }
+  .sidebar nav a > span { color: #9f8ac3; font-size: 11px; }.sidebar nav a div { display: grid; gap: 4px; }.sidebar nav a strong { font-size: 11px; }.sidebar nav a small { color: #9295ae; font-size: 10px; font-weight: 500; }.sidebar nav a b { margin-left: auto; color: #8d7ba9; font-size: 12px; }
+  .side-tip { display: flex; gap: 10px; margin-top: 24px; padding: 14px; border: 1px solid var(--edge); border-radius: 10px; background: rgba(193,168,255,.06); }.side-tip > span { color: #e6c27b; }.side-tip p { margin: 0; color: #aaaac0; font-size: 11px; line-height: 1.7; }.side-tip strong { color: #e8defc; }
+  .lesson-heading { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin-bottom: 22px; }.lesson-heading h2 { margin: 7px 0 0; font-size: 26px; letter-spacing: -.03em; }.lesson-heading > span { color: #9b91b6; font-size: 10px; font-weight: 700; white-space: nowrap; }
+  .lesson { scroll-margin-top: 20px; margin-bottom: 16px; padding: clamp(22px, 4vw, 36px); border: 1px solid var(--edge); border-radius: 15px; background: rgba(22, 19, 47, .78); }
+  .lesson-top { display: flex; align-items: center; gap: 11px; }.lesson-top span { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(197,168,255,.25); border-radius: 9px; color: #d2bcff; background: rgba(195,168,255,.08); font-size: 12px; font-weight: 800; }.lesson-top p { margin: 0; color: #ad9acb; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+  .lesson h2 { margin: 22px 0 12px; font-size: 25px; letter-spacing: -.03em; }.lesson h3 { margin-top: 28px; font-size: 17px; }.lesson p, .lesson li, .resources > p { color: #c4c5d6; font-size: 14px; line-height: 1.85; }.lesson strong { color: #f0eafa; }.lesson ol { padding-left: 22px; }.lesson li { padding-left: 4px; margin: 9px 0; }
+  .lesson code { color: #e5d4ff; font: .9em ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }.lesson pre { overflow-x: auto; margin: 18px 0; padding: 19px; border: 1px solid rgba(199,180,255,.12); border-radius: 9px; background: #0e1025; }.lesson pre code { color: #dfd6f4; font-size: 12px; line-height: 1.75; overflow-wrap: normal; }
+  .callout { margin: 22px 0; padding: 17px 19px; border-left: 3px solid #c5a7ff; border-radius: 0 8px 8px 0; background: rgba(192,163,255,.08); }.callout strong { color: #d5c1ff; font-size: 13px; }.callout p { margin: 5px 0 0; }
+  .takeaway { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--edge); color: #c2bfd1; font-size: 12px; line-height: 1.8; }.takeaway > span { color: #eac685; padding-right: 5px; }
+  .file-list { margin: 18px 0; border-top: 1px solid var(--edge); }.file-list div { display: grid; grid-template-columns: minmax(140px, .8fr) 1.2fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--edge); }.file-list span { color: #b9bbce; font-size: 12px; line-height: 1.7; }.file-list code { font-size: 11px; }
+  details { margin: 10px 0; padding: 14px 16px; border: 1px solid var(--edge); border-radius: 9px; background: rgba(255,255,255,.025); }summary { cursor: pointer; color: #e8e2f5; font-size: 13px; line-height: 1.6; font-weight: 600; }details p { margin-bottom: 0; }
+  .finish { display: flex; gap: 14px; margin-top: 26px; padding: 20px; border-radius: 10px; background: rgba(197,168,255,.1); }.finish > span { color: #e9c27c; font-size: 22px; }.finish strong { font-size: 14px; }.finish p { margin: 5px 0 0; font-size: 12px; }
+  .resources { padding: 28px 4px; }.resources h2 { margin: 10px 0; font-size: 24px; }.resources a { color: #d3bfff; font-size: 13px; font-weight: 700; }
+  @media (max-width: 850px) { .course-layout { gap: 30px; grid-template-columns: 210px minmax(0, 1fr); }.course-info { gap: 25px; }.orbit-two { width: 340px; height: 340px; } }
+  @media (max-width: 650px) { .learn-hero { grid-template-columns: 1fr; padding-top: 35px; gap: 0; }.hero-art { min-height: 320px; }.orbit-one { width: min(260px, 100%); aspect-ratio: 1; height: auto; }.orbit-two { width: min(310px, 100%); aspect-ratio: 1; height: auto; }.course-info { flex-wrap: wrap; gap: 20px 30px; }.course-info p { width: 100%; margin: 0; }.course-layout { grid-template-columns: minmax(0, 1fr); padding-top: 50px; }.sidebar { position: static; }.sidebar nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }.side-tip { display: none; }.lesson-heading > span { display: none; } }
+  @media (max-width: 400px) { .learn-wrap { width: calc(100% - 28px); }.sidebar nav { grid-template-columns: 1fr; }.file-list div { grid-template-columns: 1fr; gap: 4px; } }
+</style>

@@ -3,23 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alchemify Apps — Flutter and Supabase app source code</title>
-  <meta name="description" content="Ready-made Flutter mobile apps with a Next.js web admin and a Supabase backend, by Alchemify. Live demos, full documentation and paid customization.">
-  <link rel="canonical" href="https://apps.alchemify.space/">
-  <link rel="icon" href="/glamio/img/logo-mark.svg" type="image/svg+xml">
-  <meta property="og:title" content="Alchemify Apps">
-  <meta property="og:description" content="Ready-made Flutter + Supabase apps with live demos and full documentation.">
-  <meta property="og:image" content="https://apps.alchemify.space/glamio/img/admin-listing-admin-dashboard.jpg">
+  <title>Alchemify Space — Learning Resources</title>
+  <meta name="description" content="Explore practical, beginner-friendly learning resources from Alchemify Space. Start with our Roman Urdu guide to Astro.">
+  <link rel="canonical" href="https://learn.alchemifyspace.com/">
+  <meta property="og:title" content="Alchemify Space — Learning Resources">
+  <meta property="og:description" content="Practical, beginner-friendly guides to help you learn and build, one step at a time.">
   <link rel="stylesheet" href="/assets/site.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F6F8F5;
+      --surface: #FFFFFF;
+      --surface-2: #EAF1EB;
+      --text: #26372F;
+      --text-2: #53665A;
+      --border: #D8E2DA;
+      --accent: #326B54;
+      --accent-text: #FFFFFF;
+      --accent-soft: #E2EFE6;
+      --shadow: 0 1px 2px rgb(38 55 47 / 5%), 0 8px 24px rgb(38 55 47 / 6%);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/"><span class="brand-dot" aria-hidden="true">A</span>Alchemify Apps</a>
+      <a class="brand" href="/"><span class="brand-dot" aria-hidden="true">A</span>Alchemify Space</a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/" aria-current="page">Apps</a>
-        <a href="/glamio/">Glamio</a>
-        <a href="/support/">Support</a>
+        <a href="#resources" aria-current="page">Learning resources</a>
+        <a href="#about">About</a>
       </nav>
     </div>
   </header>
@@ -27,70 +43,40 @@
   <main>
     <section class="hero">
       <div class="narrow center">
-        <span class="eyebrow">Flutter · Next.js · Supabase</span>
-        <h1>Complete apps you can launch, rebrand and sell to your clients</h1>
-        <p class="lead" style="margin-inline:auto">Each app is a real product: a mobile app for Android and iPhone, a web admin panel for the business owner, and a secure Supabase backend. Try the live demo, read the documentation, then build on it.</p>
+        <span class="eyebrow">LEARN · BUILD · GROW</span>
+        <h1>Learn something new, one step at a time</h1>
+        <p class="lead" style="margin-inline:auto">A growing collection of clear, practical learning resources from Alchemify Space. Choose a guide, follow along at your own pace, and put what you learn into practice.</p>
+        <p><a class="btn btn-primary" href="#resources">Explore learning resources <span aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
-    <section>
+    <section id="resources">
       <div class="wrap">
-        <h2>Our apps</h2>
+        <h2>Start learning</h2>
+        <p class="muted">Pick a resource and begin with the foundations.</p>
         <div class="grid grid-3">
-          <a class="card product" href="/glamio/">
-            <span class="logo" style="background:#F6E3EC"><img src="/glamio/img/logo-mark.svg" alt="" width="40" height="40"></span>
-            <div>
-              <h3>Glamio <span class="badge badge-live">Demo live</span></h3>
-              <p class="muted">Salon and barber booking: clients book services and stylists, stylists see their day, owners run everything from the web admin.</p>
-            </div>
-            <span>See Glamio →</span>
+          <a class="card" href="/astro/" style="color:var(--text);text-decoration:none">
+            <div class="icon" aria-hidden="true"><span style="font-weight:600">A</span></div>
+            <h3>Astro: beginner guide</h3>
+            <p class="muted">Learn Astro from the ground up with ten short lessons, practical examples, and a quiz. Written in Roman Urdu for beginners.</p>
+            <span>Explore the guide →</span>
           </a>
-          <div class="card product soon">
-            <span class="logo" style="background:var(--surface-2)" aria-hidden="true">✚</span>
-            <div>
-              <h3>Clinic booking <span class="badge">Coming next</span></h3>
-              <p class="muted">Appointments for clinics and practitioners, on the same tested booking engine.</p>
-            </div>
-          </div>
-          <div class="card product soon">
-            <span class="logo" style="background:var(--surface-2)" aria-hidden="true">◆</span>
-            <div>
-              <h3>Gym and classes <span class="badge">Planned</span></h3>
-              <p class="muted">Class schedules, trainers and bookings for gyms and studios.</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <section>
-      <div class="wrap">
-        <h2>What every app includes</h2>
-        <div class="grid grid-3">
-          <div class="card">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
-            <h3>Full source code</h3>
-            <p class="muted">Flutter app for Android and iPhone, Next.js web admin, and the Supabase database with security rules and tests.</p>
-          </div>
-          <div class="card">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-1.5Z"/><path d="M8 7h6M8 11h6"/></svg></div>
-            <h3>Step-by-step documentation</h3>
-            <p class="muted">Written for beginners: from installing Flutter to publishing on the stores, with screenshots at every step.</p>
-          </div>
-          <div class="card">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5 2.5-2.5Z"/></svg></div>
-            <h3>Help when you need it</h3>
-            <p class="muted">Item support for bugs and setup questions, plus paid installation and custom features from the team that built it.</p>
-          </div>
-        </div>
+    <section id="about">
+      <div class="narrow">
+        <h2>Learning, made practical</h2>
+        <p class="muted">Alchemify Space brings useful learning guides together in one place. Each resource is designed to make new concepts easier to understand and apply. More topics will be added as they are ready.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>© 2026 <a href="https://alchemify.space">Alchemify</a></span>
-      <span><a href="/support/">Support</a> · <a href="mailto:support@alchemify.space">support@alchemify.space</a> · <a href="https://www.linkedin.com/company/alchemifyspace/" rel="noopener">LinkedIn</a> · <a href="https://www.facebook.com/AlchemifySpace" rel="noopener">Facebook</a></span>
+      <span>© 2026 <a href="https://alchemify.space">Alchemify Space</a></span>
+      <span><a href="mailto:support@alchemify.space">Get in touch</a> · <a href="https://www.linkedin.com/company/alchemifyspace/" rel="noopener">LinkedIn</a> · <a href="https://www.facebook.com/AlchemifySpace" rel="noopener">Facebook</a></span>
     </div>
   </footer>
 </body>

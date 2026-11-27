@@ -1,0 +1,42 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ur-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="/" class="brand"><span>✦</span> Astro Seekho</a>
+      <a class="header-link" href="#chapters">Sabaq dekhein ↓</a>
+    </header>
+    <main><slot /></main>
+    <footer>Apni raftaar se seekho <span>✦</span> Astro Seekho</footer>
+  </body>
+</html>
+
+<style is:global>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: #edeef8; font-family: Montserrat, system-ui, sans-serif; background: radial-gradient(ellipse at 75% 15%, #30204d 0, transparent 38%), linear-gradient(160deg, #0a0e28, #170c33 55%, #210d33); overflow-x: hidden; }
+  a { color: inherit; }
+  .site-header { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+  .brand { text-decoration: none; font-size: 19px; font-weight: 800; letter-spacing: -.03em; }
+  .brand span, footer span { color: #cbb5ff; }
+  .header-link { color: #d3c4f0; font-size: 12px; font-weight: 600; text-decoration: none; }
+  footer { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 24px 0 40px; border-top: 1px solid rgba(195,183,243,.15); color: #aaaac0; font-size: 12px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>

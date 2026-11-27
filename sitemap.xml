@@ -1,9 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://apps.alchemify.space/</loc></url>
-  <url><loc>https://apps.alchemify.space/glamio/</loc></url>
-  <url><loc>https://apps.alchemify.space/glamio/demo/</loc></url>
-  <url><loc>https://apps.alchemify.space/glamio/docs/</loc></url>
-  <url><loc>https://apps.alchemify.space/glamio/changelog/</loc></url>
-  <url><loc>https://apps.alchemify.space/support/</loc></url>
+  <url><loc>https://learn.alchemifyspace.com/</loc></url>
 </urlset>
